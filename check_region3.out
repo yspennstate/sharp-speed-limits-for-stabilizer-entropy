@@ -1,0 +1,4 @@
+smallest <v|G_k|v>/<v|v> over 1500 cases, k = 2, 3, 5: 3.148e-01
+k 2 largest |dN_k| / (4k N_k): 0.206035
+k 3 largest |dN_k| / (4k N_k): 0.152492
+k 5 largest |dN_k| / (4k N_k): 0.096173

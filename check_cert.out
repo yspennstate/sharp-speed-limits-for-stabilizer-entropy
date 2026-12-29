@@ -1,0 +1,10 @@
+alpha 1.2 x* 1.231349 rate 0.129217 max excess -4.4e-12 identity 2.2e-16 Q(cot x*) -1.1e-16 min Q 1.9e-08 min second difference 4.9e-07
+alpha 1.5 x* 1.185037 rate 0.3113 max excess -3.1e-09 identity 4.4e-16 Q(cot x*) -2.2e-16 min Q 4.0e-08 min second difference 1.7e-06
+alpha 2 x* 1.14226 rate 0.57735 max excess -3.6e-09 identity 6.7e-16 Q(cot x*) 2.2e-16 min Q 1.6e-07 min second difference 5.0e-07
+alpha 3 x* 1.11988 rate 0.948683 max excess -3.4e-09 identity 1.3e-15 Q(cot x*) 1.3e-15 min Q 4.0e-07 min second difference 1.1e-06
+alpha 4 x* 1.14226 rate 1.154701 max excess -4.8e-09 identity 2.2e-15 Q(cot x*) 1.8e-15 min Q 3.0e-07 min second difference 1.7e-06
+alpha 6 x* 1.214662 rate 1.405303 max excess -1.6e-08 identity 3.1e-15 Q(cot x*) -3.6e-15 min Q 3.9e-10 min second difference 3.0e-06
+alpha 8 x* 1.263485 rate 1.609536 max excess -4.6e-09 identity 3.8e-15 Q(cot x*) 0.0e+00 min Q 6.3e-07 min second difference 4.5e-06
+alpha 10 x* 1.296552 rate 1.790813 max excess -7.7e-09 identity 4.4e-15 Q(cot x*) -4.4e-15 min Q 1.4e-06 min second difference 6.3e-06
+alpha 16 x* 1.354717 rate 2.249029 max excess -1.5e-08 identity 1.2e-14 Q(cot x*) -9.8e-15 min Q 4.4e-09 min second difference 1.3e-05
+alpha 30 x* 1.413403 rate 3.062724 max excess -5.5e-12 identity 2.9e-14 Q(cot x*) -4.6e-14 min Q 1.2e-05 min second difference 3.3e-05

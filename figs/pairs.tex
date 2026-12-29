@@ -1,0 +1,11 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[s/.style={draw,rounded corners,minimum width=20mm,minimum height=7mm,font=\small}]
+\node[s] (a) at (0,1.6) {$\langle Q\rangle$};
+\node[s] (b) at (4,1.6) {$\langle iRQ\rangle$};
+\draw[<->,thick] (a) -- node[above]{\small rate $2h$} (b);
+\node[s] (c) at (0,0) {$\langle I\rangle=1$};
+\node[s] (d) at (4,0) {$\langle R\rangle$};
+\node[font=\small] at (8,1.6) {strings which anticommute with $R$};
+\node[font=\small] at (8,0) {strings which commute with $R$: frozen};
+\end{tikzpicture}
+\caption{What one term $hR$ of the Hamiltonian does to the expectation values of Pauli strings. A string $Q$ which anticommutes with $R$ rotates into $iRQ$. A string which commutes with $R$ does not move.}\label{fig:pairs}\end{figure}

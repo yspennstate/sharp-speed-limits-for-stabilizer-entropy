@@ -1,0 +1,23 @@
+one qubit, closed form: sup 1.154694271 at r, phi = (1.0, 0.42935099599060506); bound 1.154700538
+n 1 start 0 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 1 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 2 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 3 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 4 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 5 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 6 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 7 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 8 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 9 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 10 value 1.032752 best 1.032752 bound 1.154701
+n 1 start 11 value 1.032752 best 1.032752 bound 1.154701
+n 2 start 0 value 1.276894 best 1.276894 bound 1.154701
+n 2 start 1 value 1.242886 best 1.276894 bound 1.154701
+n 2 start 2 value 1.279434 best 1.279434 bound 1.154701
+n 2 start 3 value 1.241016 best 1.279434 bound 1.154701
+n 2 start 4 value 1.199767 best 1.279434 bound 1.154701
+n 2 start 5 value 1.157243 best 1.279434 bound 1.154701
+n 2 start 6 value 1.248503 best 1.279434 bound 1.154701
+n 2 start 7 value 1.252330 best 1.279434 bound 1.154701
+n 2 start 8 value 1.246980 best 1.279434 bound 1.154701
+n 2 start 9 value 1.255793 best 1.279434 bound 1.154701

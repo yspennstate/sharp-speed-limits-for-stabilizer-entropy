@@ -1,0 +1,9 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=0.45\linewidth,xlabel={qubits},ylabel={time},ymin=0,legend pos=north west]
+\addplot[thick,mark=*,blue] coordinates {(3,0.26) (4,0.285) (5,0.31) (6,0.33) (7,0.35) (8,0.365)};
+\addplot[thick,mark=*,dashed,black] coordinates {(3,0.070651) (4,0.078453) (5,0.085384) (6,0.091075) (7,0.095616) (8,0.099225)};
+\legend{Ising chain,lower bound}
+\end{axis}
+\end{tikzpicture}
+\caption{The time at which the Ising quench first reaches half the magic of a random state, and the lower bound which \cref{thm:two} gives for it. Both depend weakly on the size.}\label{fig:timeto}\end{figure}

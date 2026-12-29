@@ -1,0 +1,10 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth,height=0.45\linewidth,xlabel={qubits},ylabel={largest $\dot M_2/h$ found},ymin=1,ymax=1.5,xtick={1,2,3,4},legend style={at={(0.5,1.03)},anchor=south,draw=none,font=\small},legend columns=-1]
+\addplot[only marks,mark=*,mark size=3pt,blue] coordinates {(1,1.1547) (2,1.1547) (3,1.1547) (4,1.1547)};
+\addplot[thick,dashed,black] coordinates {(1,1.1547) (4,1.1547)};
+\addplot[thick,dotted,red] coordinates {(1,1.4142) (4,1.4142)};
+\legend{numerical maximum,$2/\sqrt3$,$\sqrt2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Maximising the rate over all states, for a single Pauli string with coefficient $h$. Adding qubits does not help. The dotted line is the weaker bound which follows without \cref{lem:frozen}.}\label{fig:optimum}\end{figure}

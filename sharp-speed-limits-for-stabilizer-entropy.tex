@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{longtable}
+\usepackage{array}
+\hypersetup{pdftitle={Sharp speed limits for stabilizer entropy},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\pgfplotsset{every axis/.append style={tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\footnotesize,draw=none}}}
+
+\title{\LARGE\bfseries Sharp speed limits for stabilizer entropy}
+\author{Yitzchak Shmalo\footnotemark[1]}
+\date{29 December 2026}
+\pagestyle{plain}
+
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\interfootnotelinepenalty=10000
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The stabilizer R\'enyi entropy measures how far a state is from those that a classical computer can follow cheaply.
+We bound how fast a Hamiltonian $H=\sum_ah_aP_a$, written in Pauli strings, can change it. For every pure state and
+any number of qubits, we prove that the entropy of order two changes at a rate of at most $(2/\sqrt3)\sum_a|h_a|$, and the Shannon
+version at most $2\lambda\sum_a|h_a|\,\mathrm{Var}(P_a)$, where $\lambda=0.6627\ldots$ is the largest value of
+$y/\cosh y$. Every integer order above two has its own sharp constant as well. All these constants are attained by independent
+qubits, so neither entanglement nor interaction helps to create magic faster than rotating single qubits. The magic of a region, or of a system coupled to an environment, also has a speed limit at integer orders from two on, which does
+not grow with the size of the region. For Heisenberg operators we give the sharp bound at every
+order $\alpha\ge1/2$. Whether the largest rate can be kept up over long times is open: rotating fresh qubits reaches
+about $71$ per cent of it.
+\end{abstract}
+{\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnotetext[1]{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+
+\section{Introduction}\label{sec:intro}
+Circuits made of Clifford gates can be simulated efficiently on a classical computer \cite{G}. The states they make,
+called stabilizer states, become useful for universal quantum computing only with a further resource, usually called
+magic \cite{BK}. The stabilizer R\'enyi entropy of Leone, Oliviero and Hamma \cite{LOH} measures it in a way which
+can be computed and measured \cite{OLHL,HK}. For pure states it is a monotone of the resource theory for orders
+$\alpha\ge2$ \cite{LB}, and it is not one for $\alpha<2$ \cite{HP}. How it grows in time has been studied in random
+circuits \cite{TTS}, for Heisenberg operators \cite{DKT}, and as the largest increase which a given unitary can
+produce \cite{Zhu}. Here the question is its speed: what is the largest rate at which a Hamiltonian of a given
+strength can change it?
+
+\paragraph{Setting.} There are \leavevmode\phantomsection\label{nt:n}$n$ qubits. A Pauli string is a tensor product of the \leavevmode\phantomsection\label{nt:str}matrices $I,X,Y,Z$.
+The Hamiltonian is \leavevmode\phantomsection\label{nt:H}$H=\sum_ah_aP_a$ with distinct Pauli strings $P_a\ne I$ and real \leavevmode\phantomsection\label{nt:h}numbers $h_a$, which
+may depend on time, and we write \leavevmode\phantomsection\label{nt:one}$\|h\|_1=\sum_a|h_a|$. For a pure state \leavevmode\phantomsection\label{nt:psi}$\psi$ and a string $P$ let
+\leavevmode\phantomsection\label{nt:avg}$\langle P\rangle =\langle \psi|P|\psi\rangle $. The numbers \leavevmode\phantomsection\label{nt:Xi}$\Xi_P=\langle P\rangle ^2/2^n$ add up to one, and the stabilizer R\'enyi
+entropy \leavevmode\phantomsection\label{nt:M}$M_\alpha$ of \leavevmode\phantomsection\label{nt:al}order $\alpha$ is
+\[
+ M_\alpha=\frac1{1-\alpha}\ln\sum_P\Xi_P^\alpha-n\ln2,\qquad M_1=-\sum_P\Xi_P\ln\Xi_P-n\ln2 .
+\]
+It vanishes exactly on stabilizer states. Let \leavevmode\phantomsection\label{nt:lam}$\lambda=\max_{y>0}y/\cosh y=0.662743\ldots$
+(\cref{fig:laplace}), a number also known as the Laplace limit.
+
+\input{figs/laplace}
+
+\begin{theorem}\label{thm:one}
+\leavevmode\phantomsection\label{nt:var}Write $\mathrm{Var}(P)$ for the variance. For every pure state and every Hamiltonian,
+\[
+ \Bigl|\frac{dM_1}{dt}\Bigr|\le2\lambda\sum_a|h_a|\,\mathrm{Var}(P_a),\qquad\mathrm{Var}(P_a)=1-\langle P_a\rangle ^2 .
+\]
+For independent qubits with $H=\sum_qh_qZ_q$ there are states with any variances which attain equality.
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+For every pure state and every Hamiltonian,
+\[
+ \Bigl|\frac{dM_2}{dt}\Bigr|\le\frac2{\sqrt3}\,\|h\|_1 ,
+\]
+and the constant cannot be lowered: for every $n$, independent qubits attain it.
+\end{theorem}
+
+Why should a highly entangled state not do better? A single term pairs up strings, and only the pairs can change.
+However the state is prepared, the strings which the term leaves alone keep a fixed share of the weight: at least half
+for the Shannon entropy, and for the integer orders from two on at least as much as the pairs would have after any common turn of
+their angles. So the pairs can never dominate the sum, and the best that can happen is what one qubit already does.
+
+What is new here is the bounds with their sharp constants, the statement about frozen strings behind the second one
+(\cref{lem:frozen}), and the operator bound. Earlier work bounds the total magic which a circuit or a unitary produces,
+not the rate.
+
+Both theorems say that the fastest way to create magic is the most naive one, rotating qubits one by one. A term
+$h_aP_a$ which acts on many qubits, applied to a highly entangled state, is no faster than a field on a single spin.
+The second theorem gives at once the least time needed to prepare a state.
+
+\begin{corollary}\label{cor:time}
+To raise $M_2$ by $\Delta$ takes a time \leavevmode\phantomsection\label{nt:T}$T$ with $\int_0^T\|h\|_1\,dt\ge(\sqrt3/2)\,\Delta$.
+\end{corollary}
+
+For example, a typical random state has $M_2$ close to $\ln(2^n+3)-\ln4$ \cite{LOH}. Reaching it from a stabilizer
+state needs $\int\|h\|_1\,dt$ of at least about $0.6\,n$, whatever the Hamiltonian and however it is controlled.
+
+The same holds at every integer order $\alpha\ge2$ (\cref{thm:even}), and there is a sharp bound for operators at every order
+$\alpha\ge1/2$ (\cref{sec:operators}).
+\Cref{sec:setup} writes the dynamics as a rotation of a real vector, \cref{sec:shannon} proves \cref{thm:one},
+\cref{sec:two} proves \cref{thm:two}, \cref{sec:quench} compares the bounds with simulated quenches,
+\cref{sec:sustain} asks whether the rate can be sustained, and \cref{sec:exp} describes an experiment.
+
+The entropy rate estimate in \cref{sec:shannon} rests on the best rate for a single pair of amplitudes, which is the
+two level computation behind the entangling rate bound of D\"ur, Vidal, Cirac, Linden and Popescu \cite{DVCLP}. The
+step which is special to Pauli strings, and which makes \cref{thm:two} sharp, is that for every integer $\alpha\ge1$,
+every string $R$ and every state
+\[
+ \sum_P\chi_P\langle P\rangle ^{2\alpha}\ge0 ,\qquad\chi_P=\pm1\ \text{as $P$ commutes or anticommutes with $R$,}
+\]
+so the strings which $R$ does not move carry at least half of the weight (\cref{lem:even}), also after a phase has
+been shifted (\cref{lem:frozen}). Behind it is the fact that the squared expectation values are their own Fourier
+transform, which Bell sampling also uses \cite{GNW}. The two level computation of \cite{DVCLP} bounds the rate of one
+pair of amplitudes. It gives no rate for many qubits by itself, because the pairs which a term rotates have to be weighed
+against the strings which it leaves fixed. The largest increase which one unitary can produce is at most $2n$ for order two \cite{Zhu}, which says nothing about how fast a given Hamiltonian gets there, and the light cone argument for operators \cite{DKT} limits which qubits are reached, not the rate per unit of coupling.
+
+\section{The vector of expectation values rotates}\label{sec:setup}
+Let \leavevmode\phantomsection\label{nt:R}$R$ be a string. Another string $P$ either commutes with $R$ or anticommutes with it; let \leavevmode\phantomsection\label{nt:chi}$\chi_P=1$ in the
+first case and $-1$ in the second, so that $RPR=\chi_PP$. If $P$ anticommutes with $P_a$ then $iP_aP$ is, up to sign,
+a string $Q$, and Heisenberg's equation reads
+\[
+ \frac d{dt}\langle P\rangle =\sum_{a:\,\chi_P(P_a)=-1}2h_a\langle iP_aP\rangle .
+\]
+\leavevmode\phantomsection\label{nt:v}So the vector $v_P=\langle P\rangle /2^{n/2}$, of unit length, obeys \leavevmode\phantomsection\label{nt:A}$\dot v=Av$ with a real antisymmetric matrix
+$A$, and $\Xi_P=v_P^2$. The entries of $A$ in the row of $P$ have absolute values adding up to
+$\sum|2h_a|$ over the terms which anticommute with $P$. One term alone splits the strings into frozen ones and pairs
+which rotate into each other (\cref{fig:pairs}).
+
+\input{figs/pairs}
+
+Since the rate of $M_\alpha$ is linear in $H$, each term contributes separately, as if it were alone. This will be
+used throughout.
+
+\section{The Shannon entropy}\label{sec:shannon}
+\begin{lemma}\label{lem:pair}
+For real $u,w$ one has $|uw\ln(u^2/w^2)|\le\lambda\,(u^2+w^2)$.
+\end{lemma}
+\begin{proof}
+With \leavevmode\phantomsection\label{nt:y}$y=\ln|u/w|$ the left side divided by $u^2+w^2$ equals $|y|/\cosh y$.
+\end{proof}
+
+\begin{lemma}\label{lem:half}
+For every pure state and every string $R$, $\sum_P\chi_P\langle P\rangle ^2=2^n\langle R\rangle ^2$.
+\end{lemma}
+\begin{proof}
+Put $\psi'=R\psi$. Then $\langle \psi'|P|\psi'\rangle =\chi_P\langle P\rangle $. The strings satisfy $\sum_PP\otimes P=2^n\,\mathsf S$, where
+\leavevmode\phantomsection\label{nt:swap}$\mathsf S$ exchanges the two factors. So the sum equals
+$\sum_P\langle \psi\otimes\psi'|P\otimes P|\psi\otimes\psi'\rangle =2^n|\langle \psi|\psi'\rangle |^2$.
+\end{proof}
+
+Hence the strings which anticommute with $R$ carry the weight $(1-\langle R\rangle ^2)/2$: never more than one half.
+
+\begin{proof}[Proof of \cref{thm:one}]
+Differentiating, and using that $A$ is antisymmetric,
+\[
+ \dot M_1=-2\sum_{P<Q}A_{PQ}\,v_Pv_Q\ln(v_P^2/v_Q^2).
+\]
+By \cref{lem:pair} and then \cref{lem:half},
+\[
+ |\dot M_1|\le2\lambda\sum_{P<Q}|A_{PQ}|(v_P^2+v_Q^2)=2\lambda\sum_P\Xi_P\sum_Q|A_{PQ}|
+ =2\lambda\sum_a|h_a|\,(1-\langle P_a\rangle ^2).
+\]
+For sharpness take one qubit whose Bloch vector has azimuth \leavevmode\phantomsection\label{nt:x}$x$ and \leavevmode\phantomsection\label{nt:vth}polar angle $\gamma$, under $H=hZ$. The
+weights of $I$ and $Z$ are frozen, those of $X$ and $Y$ are $\sin^2\gamma\cos^2x/2$ and $\sin^2\gamma\sin^2x/2$,
+and $\mathrm{Var}(Z)=\sin^2\gamma$. Choosing $x$ with $\ln|\cot x|$ equal to the maximiser of $y/\cosh y$ gives equality in
+\cref{lem:pair}, and the quadrant of $x$ can be chosen so that the rates of all qubits have the same sign. Both sides
+of the theorem add over independent qubits.
+\end{proof}
+
+\Cref{fig:onequbit} shows one qubit, and \cref{fig:hist1} random tests of the bound.
+
+\input{figs/onequbit}
+\input{figs/hist1}
+
+\section{Order two}\label{sec:two}
+\Cref{lem:half} has a counterpart for higher powers, and it is what makes the sharp constant possible.
+
+\begin{lemma}\label{lem:even}
+For every pure state, every string $R$ and every integer $\alpha\ge1$, $\sum_P\chi_P\langle P\rangle ^{2\alpha}\ge0$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:half}, applied with a string $Q$ in place of $R$, one has $\sum_P\chi_P(Q)\langle P\rangle ^2=2^n\langle Q\rangle ^2$,
+where $\chi_P(Q)$ is the sign of \cref{sec:setup} taken with respect to $Q$. Up to phases the strings form a group of
+$4^n$ elements, and the maps $Q\mapsto\chi_P(Q)$ are its characters. So the identity can be inverted:
+$\langle P\rangle ^2=2^{-n}\sum_Q\chi_P(Q)\langle Q\rangle ^2$. Now suppose the lemma holds for $\alpha$, as it does for
+$\alpha=1$. Insert the inverted identity for one factor $\langle P\rangle ^2$ and use $\chi_P(R)\chi_P(Q)=\chi_P(RQ)$,
+where $RQ$ stands for the string proportional to the product:
+\[
+ \sum_P\chi_P(R)\langle P\rangle ^{2\alpha+2}
+ =2^{-n}\sum_Q\langle Q\rangle ^2\sum_P\chi_P(RQ)\langle P\rangle ^{2\alpha}\ge0 ,
+\]
+since every inner sum is the lemma for $\alpha$ with the string $RQ$. A similar expansion by commutation signs appears in the monotonicity proof of \cite[Appendix B]{LB}.
+\end{proof}
+
+A Clifford unitary permutes the strings up to signs, leaves every $M_\alpha$ unchanged, and can take any string to
+$Z_1$. So in order to bound what one term does we may take it to be $hZ_1$. Write
+\leavevmode\phantomsection\label{nt:ab}$\psi=\lvert 0\rangle a+\lvert 1\rangle b$, and for a string $Q$ of the other $n-1$ qubits put
+\leavevmode\phantomsection\label{nt:rq}$r_Qe^{i\theta_Q}=2\langle a|Q|b\rangle $. Then $r_Q\cos\theta_Q$ and $r_Q\sin\theta_Q$ are the expectations of
+$X\otimes Q$ and $Y\otimes Q$, while those of $I\otimes Q$ and $Z\otimes Q$ involve $a$ and $b$ only separately. Under
+$hZ_1$ each $\theta_Q$ grows at the rate $2h$ and nothing else changes. Let \leavevmode\phantomsection\label{nt:g}
+\[
+ g_\alpha(x)=\cos^{2\alpha}x+\sin^{2\alpha}x,\qquad
+ F=\sum_{P\ \text{commuting}}\langle P\rangle ^{2\alpha},\qquad
+ \mathcal M=\sum_Qr_Q^{2\alpha}g_\alpha(\theta_Q),
+\]
+are \leavevmode\phantomsection\label{nt:F}$F$ and $\mathcal M$, the frozen and the moving parts of $\sum_P\langle P\rangle ^{2\alpha}$.
+
+\begin{lemma}\label{lem:frozen}
+For every integer $\alpha\ge1$ and every $\varphi$ one has $F\ge\sum_Qr_Q^{2\alpha}g_\alpha(\theta_Q+\varphi)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:phi}Apply \cref{lem:even} with $R=Z_1$ to the state $\lvert 0\rangle a+e^{i\varphi}\lvert 1\rangle b$. It has the same frozen part $F$,
+and every angle $\theta_Q$ is shifted by $\varphi$.
+\end{proof}
+
+So the frozen weight is at least as large as the moving weight would be at \emph{any} common shift of the angles
+(\cref{fig:frozen}).
+
+\input{figs/frozen}
+
+\begin{proof}[Proof of \cref{thm:two}]
+It is enough to treat one term $hZ_1$. Since $M_2=-\ln(F+\mathcal M)+\mathrm{const}$ and
+$g_2(x)=\tfrac34+\tfrac14\cos4x$,
+\[
+ \dot M_2=-\frac{d\mathcal M/dt}{F+\mathcal M}=\frac{2h\,\mathrm{Im}\,z}{F+\mathcal M},\qquad
+ W=\sum_Qr_Q^4,\quad z=\sum_Qr_Q^4e^{4i\theta_Q},
+\]
+\leavevmode\phantomsection\label{nt:W}and $\mathcal M=(3W+\mathrm{Re}\,z)/4$. Maximising over $\varphi$ in \cref{lem:frozen} gives
+$F\ge(3W+|z|)/4$. Write \leavevmode\phantomsection\label{nt:beta}$z=|z|e^{i\beta}$. Then
+\[
+ |\dot M_2|\le\frac{8|h|\,|z|\,|\sin\beta|}{6W+|z|(1+\cos\beta)}\le\frac{8|h|\,|\sin\beta|}{7+\cos\beta}
+ \le\frac2{\sqrt3}|h| .
+\]
+The middle step uses $|z|\le W$, and the fraction increases with $|z|$. The last maximum is at $\cos\beta=-1/7$.
+
+For sharpness take one qubit on the equator under $hZ$. Then $F=1$, $W=1$ and $\beta=4x$, and every inequality is an
+equality when $\cos4x=-1/7$. For $n$ qubits $M_2$ adds, so $H=h\sum_qZ_q$ on a product of such states has
+$|\dot M_2|=(2/\sqrt3)\,n|h|$.
+\end{proof}
+
+The rate of one qubit against its angle is in \cref{fig:angles}, random tests in \cref{fig:hist2}, and a numerical
+maximisation over all states of up to four qubits, which finds $2/\sqrt3$ to fifteen digits, in \cref{fig:optimum}.
+\Cref{fig:product} shows independent qubits.
+
+\input{figs/angles}
+\input{figs/hist2}
+\input{figs/optimum}
+\input{figs/product}
+
+\section{Every integer order}\label{sec:orders}
+Let \leavevmode\phantomsection\label{nt:c}$c_\alpha=\max_x2g_\alpha'(x)/\bigl((\alpha-1)(1+g_\alpha(x))\bigr)$, attained at \leavevmode\phantomsection\label{nt:xa}$x_\alpha$. This is the
+largest rate of one qubit on the equator divided by $|h|$. For example $c_2=2/\sqrt3$ and $c_3=3/\sqrt{10}$. The one new ingredient is an inequality in one variable.
+
+\begin{lemma}\label{lem:cert}
+For every real $\alpha>1$ and every real $x$, with $g_\alpha(x)=|\cos x|^{2\alpha}+|\sin x|^{2\alpha}$,
+\begin{equation}\label{eq:cert}
+ g_\alpha'(x)\le\frac{g_\alpha'(x_\alpha)}{1+g_\alpha(x_\alpha)}\,\bigl(g_\alpha(x)+g_\alpha(x-x_\alpha)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $g=g_\alpha$ and $x_*=x_\alpha$, and let $\mu=g'(x_*)/(1+g(x_*))=(\alpha-1)c_\alpha/2$, which is positive. In
+$(0,\pi/2)$ the derivative $g'$ is positive exactly on $(\pi/4,\pi/2)$, so $x_*$ lies there. Both sides of
+\cref{eq:cert} have period $\pi/2$, so take $0<x\le\pi/2$ and put \leavevmode\phantomsection\label{nt:tau}$\tau=\cot x\ge0$. The right side minus
+the left side equals $\sin^{2\alpha}\!x\,f(\tau)$, where \leavevmode\phantomsection\label{nt:f}
+\[
+\begin{aligned}
+ f(\tau)={}&\mu\bigl(1+\tau^{2\alpha}+|\sin x_*+\tau\cos x_*|^{2\alpha}+|\cos x_*-\tau\sin x_*|^{2\alpha}\bigr)\\
+ &-2\alpha\tau+2\alpha\tau^{2\alpha-1}.
+\end{aligned}
+\]
+Every term is a convex function of $\tau\ge0$: the powers of absolute values of affine functions, the linear term,
+and $\tau^{2\alpha-1}$ because $2\alpha-1\ge1$. Now set $\tau_*=\cot x_*$. At $x=x_*$ the two sides of
+\cref{eq:cert} agree, since $g(0)=1$, so $f(\tau_*)=0$. Their derivatives agree too: $g'(0)=0$, and the derivative of
+$g'/(1+g)$ vanishes at $x_*$, which says $g''(x_*)=\mu\,g'(x_*)$. Hence $f'(\tau_*)=0$. A convex function lies above
+its tangent at $\tau_*$, so $f\ge0$.
+\end{proof}
+
+\begin{theorem}\label{thm:even}
+For every integer $\alpha\ge2$ and every pure state, $|\dot M_\alpha|\le c_\alpha\|h\|_1$, and for every number of
+qubits independent qubits attain equality.
+\end{theorem}
+\begin{proof}
+For one term, $|\dot M_\alpha|=\frac{2|h|}{\alpha-1}\,|\sum_Qr_Q^{2\alpha}g'_\alpha(\theta_Q)|/(F+\mathcal M)$. Suppose
+the sum is positive. By \cref{lem:frozen} with $\varphi=-x_\alpha$,
+\[
+ F+\mathcal M\ge\sum_Qr_Q^{2\alpha}\bigl(g_\alpha(\theta_Q)+g_\alpha(\theta_Q-x_\alpha)\bigr),
+\]
+and \cref{lem:cert} applied term by term gives the bound. If the sum is negative use $\varphi=x_\alpha$, since
+$g_\alpha(-x)=g_\alpha(x)$. For sharpness take $H=\sum_jh_jZ_j$ on a product of qubits on the equator whose azimuths are
+$\operatorname{sign}(h_j)\,x_\alpha$, up to the symmetries of one qubit which fix the sign of each rate.
+\end{proof}
+
+\Cref{lem:cert} holds for every real order above one, while the proof of \cref{lem:even} uses that $\alpha$ is an
+integer. The inequality is drawn in \cref{fig:certificate} and the constants in \cref{fig:constants}. For non-integer
+$\alpha>1$ we have found no state violating \cref{lem:even}, and we leave it open. Below $\alpha=1$ that lemma is false
+already for one qubit.
+
+\paragraph{Mixed states.} Experiments prepare mixed states, and the bound does not need purity. Let
+\leavevmode\phantomsection\label{nt:rho}$\rho$ be any density matrix with $\dot\rho=-i[H,\rho]$, and for an integer
+$\alpha\ge2$ let
+\[
+ \widetilde M_\alpha=\frac1{1-\alpha}\ln\frac{\sum_P(\operatorname{tr}\rho P)^{2\alpha}}{\sum_P(\operatorname{tr}\rho P)^{2}},
+\]
+which for $\alpha=2$ is the form used for mixed states in \cite{LOH}. The denominator is $2^n\operatorname{tr}\rho^2$
+and does not change. The identity of \cref{lem:half} becomes
+$\sum_P\chi_P(R)(\operatorname{tr}\rho P)^2=2^n\operatorname{tr}(\rho R\rho R)$, which is still not negative. The inversion in the proof of
+\cref{lem:even} becomes $(\operatorname{tr}\rho P)^2=2^{-n}\sum_Q\chi_P(Q)\operatorname{tr}(\rho Q\rho Q)$, with the
+weights $\operatorname{tr}(\rho Q\rho Q)\ge0$, and so \cref{lem:even} holds with $\operatorname{tr}\rho P$ in place of
+$\langle P\rangle $. In \cref{lem:frozen} the phase is put
+in by a unitary acting on the first qubit. Hence
+\[
+ \Bigl|\frac{d\widetilde M_\alpha}{dt}\Bigr|\le c_\alpha\|h\|_1
+\]
+for every mixed state. This bounds the part of the change which the Hamiltonian produces; noise can add to it.
+
+\input{figs/certificate}
+\input{figs/constants}
+
+\section{Operators}\label{sec:operators}
+A Hermitian operator \leavevmode\phantomsection\label{nt:O}$O=\sum_Pc_PP$ with $\sum_Pc_P^2=1$ has its own stabilizer entropy,
+\leavevmode\phantomsection\label{nt:S}$S_\alpha(O)=(1-\alpha)^{-1}\ln\sum_Pc_P^{2\alpha}$, and for $O(t)$ in the Heisenberg picture the coefficients
+again obey $\dot c=\pm Ac$. Let \leavevmode\phantomsection\label{nt:J}$J_H$ be the largest value, over strings $P$, of $\sum|h_a|$ over the terms which
+anticommute with $P$; then $J_H\le\|h\|_1$. For $0<\zeta\le1$ let
+\leavevmode\phantomsection\label{nt:Lam}$\Lambda(\zeta)=\sup_{y>0}\sinh(\zeta y)/(\zeta\cosh y)$, and $\Lambda(0)=\lambda$.
+
+\begin{theorem}\label{thm:op}
+For every $\alpha\ge1/2$, with $\zeta=|1/\alpha-1|$, one has $|dS_\alpha(O(t))/dt|\le4\Lambda(\zeta)\,J_H$. The bound is
+sharp for every number of qubits. At $\alpha=1/2$, where $S_\alpha$ has a corner when a coefficient changes sign, the
+bound holds for the one-sided derivatives.
+\end{theorem}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:z}For $\alpha\ne1$ put $y=\alpha\ln|u/w|$. Then
+\[
+ \frac{|uw\,(|u|^{2\alpha-2}-|w|^{2\alpha-2})|}{|u|^{2\alpha}+|w|^{2\alpha}}=\frac{|\sinh(\zeta y)|}{\cosh y}
+ \le\zeta\,\Lambda(\zeta).
+\]
+Differentiating $S_\alpha$ and inserting this into each pair, as in the proof of \cref{thm:one}, gives
+$|\dot S_\alpha|\le2\Lambda(\zeta)$ times an average over $P$ of the row sums of $|A|$, with weights proportional to
+$|c_P|^{2\alpha}$. Each row sum is at most $2J_H$. Sharpness: $H=h\sum_qZ_q$ and $O=X^{\otimes n}$ give $n$ independent
+pairs, each at the best angle at the same time.
+\end{proof}
+
+The same argument bounds $M_\alpha$ of states by $4\Lambda(\zeta)J_H$ for every $\alpha\ge1/2$. For integer $\alpha$,
+where \cref{lem:even} says that the moving pairs carry at most half of the weight, one term at a time gives
+$2\Lambda(\zeta)\|h\|_1$, which at order two is still weaker than \cref{thm:two} by the factor $\sqrt{3/2}$. \Cref{fig:operator,fig:opproduct} show two examples.
+
+\input{figs/operator}
+\input{figs/opproduct}
+
+\section{Regions and environments}\label{sec:region}
+Take now a region of a larger system, or a system coupled to an environment. Let the Hamiltonian consist of terms
+$h_aP_a\otimes V_a$, where $P_a$ is a string on the region, \leavevmode\phantomsection\label{nt:V}$V_a$ is any Hermitian
+operator on the rest with norm at most one, and of anything which acts on the rest alone. Write $\rho$ for the state of
+the region, \leavevmode\phantomsection\label{nt:Nk}$N_k=\sum_P(\operatorname{tr}\rho P)^{2k}$ with the strings of the region, and
+$\widetilde M_\alpha=(1-\alpha)^{-1}\ln(N_\alpha/N_1)$ for its entropy as in \cref{sec:orders}.
+
+\begin{lemma}\label{lem:purity}
+In this setting a term $hR\otimes V$ obeys $\bigl|\frac{d}{dt}\operatorname{tr}\rho^2\bigr|\le\sqrt2\,|h|\operatorname{tr}\rho^2$.
+\end{lemma}
+\begin{proof}
+Purify the global state, counting the added system with the rest, and write it as
+$\Psi=\sum_i\sqrt{p_i}\,e_i\otimes f_i$ in a Schmidt basis, \leavevmode\phantomsection\label{nt:p}$p_i\ge0$ being the
+eigenvalues of $\rho$. Then $\frac{d}{dt}\operatorname{tr}\rho^2=4h\,\mathrm{Im}\langle\Psi|\rho R\otimes V|\Psi\rangle$,
+and with $R_{ij}$, $V_{ij}$ the matrix elements in the two bases
+\[
+ \mathrm{Im}\langle\Psi|\rho R\otimes V|\Psi\rangle
+ =\frac12\sum_{ij}\sqrt{p_ip_j}\,(p_i-p_j)\,\mathrm{Im}(R_{ij}V_{ij}) .
+\]
+Now $\sqrt{p_ip_j}\,|p_i-p_j|\le(p_i^2+p_j^2)/\sqrt8$, which is the statement $(p_i^2+p_j^2-4p_ip_j)^2\ge0$, and
+$\sum_j|R_{ij}V_{ij}|\le1$ because the rows of $R$ and of $V$ have norm at most one. So the imaginary part is at most
+$\operatorname{tr}\rho^2/\sqrt8$.
+\end{proof}
+
+\begin{theorem}\label{thm:region}
+For every integer $\alpha\ge2$, every global state and every such Hamiltonian,
+\[
+ \Bigl|\frac{d\widetilde M_\alpha}{dt}\Bigr|\le\frac{4\alpha+\sqrt2}{\alpha-1}\sum_a|h_a| ,
+\]
+where the sum is over the terms with $P_a\ne I$. The bound does not depend on the number of qubits in the region, nor on
+how many of them a term touches.
+\end{theorem}
+\begin{proof}
+One term is enough; write $R$ for its string, $h$ for its coefficient and $V$ for the rest of it. Then
+$\dot\rho=-ih[R,\delta]$, where \leavevmode\phantomsection\label{nt:delta}$\delta$ is the partial trace of
+$(1\otimes V)$ times the global state over the rest, and $-\rho\le\delta\le\rho$ since $-1\le V\le1$. For $k\ge1$ put
+\leavevmode\phantomsection\label{nt:Gk}$G_k=\sum_P(\operatorname{tr}\rho P)^{2k-1}P$. First, $G_k\ge0$. For $k=1$ it is
+$2^n\rho$. For $k\ge2$ the mixed form of \cref{lem:even} and the inversion used in its proof give
+\leavevmode\phantomsection\label{nt:w}$(\operatorname{tr}\rho P)^{2k-2}=\sum_Qw_Q\chi_P(Q)$ with all $w_Q\ge0$, and so
+$G_k=2^n\sum_Qw_Q\,Q\rho Q$. Second, $\operatorname{tr}(\rho G_k)=N_k$ and
+$\operatorname{tr}(R\rho R\,G_k)=\sum_P\chi_P(R)(\operatorname{tr}\rho P)^{2k}\le N_k$. Third, for every $G\ge0$,
+\[
+ -(G+RGR)\le i(RG-GR)\le G+RGR ,
+\]
+because $(1\pm iR)^\dagger G(1\pm iR)\ge0$. Now $(\rho+\delta)/2$ and $(\rho-\delta)/2$ are positive and add up to
+$\rho$, so $|\operatorname{tr}(\delta\,i[R,G_k])|\le\operatorname{tr}\bigl(\rho\,(G_k+RG_kR)\bigr)\le2N_k$. Since
+$dN_k/dt=2k\operatorname{tr}(\dot\rho\,G_k)$, this says $|dN_k/dt|\le4k|h|N_k$. Finally
+$\widetilde M_\alpha=(\ln N_\alpha-\ln N_1)/(1-\alpha)$, where $N_1$ is a constant times $\operatorname{tr}\rho^2$, to which
+\cref{lem:purity} applies.
+\end{proof}
+
+That the second R\'enyi entropy of a region changes at a rate bounded independently of dimensions is known \cite{K};
+\cref{lem:purity} is the short argument for one term of this form.
+
+The proof gives a little more. Let \leavevmode\phantomsection\label{nt:Pi}$\Pi_\pm=(1\pm R)/2$ and put
+$x=\operatorname{tr}(\rho\,\Pi_+G_k\Pi_+)$, $y=\operatorname{tr}(\rho\,\Pi_-G_k\Pi_-)$. Replacing $G_k$ by
+$DG_kD$ with $D=s\Pi_++s^{-1}\Pi_-$, $s>0$, does not change $[R,G_k]$, and the best $s$ gives
+$|dN_k/dt|\le8k|h|\sqrt{xy}$.
+
+So the magic of a region has a speed limit which knows only about the terms which touch the region, much as the
+entanglement entropy does by the bound on small incremental entangling \cite{VMV}. The constant is not that of
+\cref{thm:even}. For a region of one qubit a numerical search stayed below $c_2$, but for two qubits there are states and
+a single term reaching outside with $|d\widetilde M_2/dt|=1.279\,|h|$, above $c_2=2/\sqrt3$ (\texttt{check\_region.py},
+confirmed by finite differences in \texttt{check\_region2.py}). The best constant, which at order two lies between
+$1.279$ and $8+\sqrt2=9.41\ldots$, is open.
+
+\section{Quenches}\label{sec:quench}
+How $M_2$ grows and saturates after quenches in spin chains is studied in \cite{OVH}. All simulations here are exact
+state vector computations. \Cref{fig:ising,fig:isingrate} follow $M_2$ and its rate in a
+chaotic Ising chain, and \cref{fig:isingshannon,fig:variances} the Shannon version, where the variances enter.
+\Cref{fig:xxz,fig:alltoall,fig:randomh} show other models, \cref{fig:tilt} the dependence on the start, and
+\cref{fig:timeto} the time needed to reach half of the value of a random state. In these examples the true time is
+about $3.6$ times the bound of \cref{cor:time}.
+
+\input{figs/ising}
+\input{figs/isingrate}
+\input{figs/isingshannon}
+\input{figs/variances}
+\input{figs/xxz}
+\input{figs/alltoall}
+\input{figs/randomh}
+\input{figs/tilt}
+\input{figs/timeto}
+
+\section{Can the largest rate be kept up?}\label{sec:sustain}
+\Cref{thm:two} is a bound on the rate at one instant, and a qubit which has that rate loses it as it turns. Suppose
+Clifford gates are free and fresh qubits unlimited, and ask for the largest magic created per unit of
+$\int\|h\|_1\,dt$ when much magic is made. The theorem gives at most $2/\sqrt3\approx1.155$. Rotating each fresh
+qubit once, by the best angle, gives $0.817$, which is $71$ per cent of it (\cref{fig:singleuse}). One rotation applied
+to a state which already has magic can gain more (\cref{fig:rotation}), and entangled states are no help on average
+(\cref{fig:entangle}). With random Clifford gates between the rotations the growth starts near the single use value
+and saturates (\cref{fig:circuit}).
+
+\input{figs/singleuse}
+\input{figs/rotation}
+\input{figs/entangle}
+\input{figs/circuit}
+
+To do better one needs a state in which many strings stay near the best angle while the rotations continue. We do
+not know whether it exists.
+
+\section{An experiment}\label{sec:exp}
+$M_2$ has been measured on superconducting processors by randomized measurements \cite{OLHL}, and Bell measurements
+give an estimator for larger systems \cite{HK}. A direct test of \cref{thm:two} is to prepare $n$ qubits along $x$,
+apply a field along $z$, and measure $M_2$ at two azimuths near $\pi/2-x_2\approx0.429$ (about $24.5$ degrees), where it rises fastest. The slope per
+qubit and per radian of azimuth should be $1/\sqrt3\approx0.577$. No other state and no interaction of the same total
+strength can give a larger slope. A larger measured value therefore points to a drive which is stronger than its
+calibration says, to an error in the estimate of $M_2$, or to noise, which can add to the rate.
+
+\section{Open problems}\label{sec:open}
+\begin{itemize}
+\item Find the best constant in \cref{thm:region}, and decide whether the Shannon version has one.
+\item Decide the non-integer orders above one. \Cref{lem:cert} holds there. What is missing is
+$\sum_P\chi_P|\langle P\rangle |^{2\alpha}\ge0$, and the induction of \cref{lem:even} has no analogue for them.
+\item Find the largest sustained rate of \cref{sec:sustain}. \Cref{thm:two} only bounds each instant, and we have no
+state which keeps many pairs at the best angle while they are being rotated.
+\item Find sharp constants for qudits of prime dimension. There the pairs become cycles of length equal to the dimension,
+and \cref{lem:pair} does not apply.
+\item For mixed states, find speed limits for the convex roof extensions of \cite{LB}. The best decomposition can jump
+in time, so the pure state bound does not pass to the minimum directly.
+\end{itemize}
+
+\section*{Code and data availability}
+\sloppy The programs \texttt{magic.py} and \texttt{make\_figs.py} produce the figures. The programs
+\texttt{check\_magic.py}, \texttt{check\_var.py}, \texttt{check\_sharp.py}, \texttt{check\_lp.py},
+\texttt{check\_dual.py}, \texttt{check\_cert.py}, \texttt{check\_odd.py} and
+\texttt{check\_region.py}, \texttt{check\_region2.py} and \texttt{check\_region3.py} test the statements. They are at
+\url{https://github.com/yspennstate/sharp-speed-limits-for-stabilizer-entropy}. Math Brain, a shared research memory, is described at \url{https://github.com/yspennstate/math-brain-public},
+and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+Claude Sonnet 5.6 (Anthropic) agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} derived the statements, wrote the proofs and programs and drafted the text; further instances of the same model checked the proofs and reran the check programs. The two level rate computation goes back to D\"ur, Vidal, Cirac, Linden and Popescu~\cite{DVCLP}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{GNW} D. Gross, S. Nezami and M. Walter, Schur--Weyl duality for the Clifford group with applications: property
+testing, a robust Hudson theorem, and de Finetti representations, Comm. Math. Phys. 385, 1325 (2021).
+arXiv:1712.08628.
+
+\bibitem{VMV} K. Van Acoleyen, M. Mari\"en and F. Verstraete, Entanglement rates and area laws, Phys. Rev. Lett. 111,
+170501 (2013). arXiv:1304.5931.
+
+\bibitem{G} D. Gottesman, The Heisenberg representation of quantum computers, arXiv:quant-ph/9807006 (1998).
+\bibitem{BK} S. Bravyi and A. Kitaev, Universal quantum computation with ideal Clifford gates and noisy ancillas,
+Phys. Rev. A 71, 022316 (2005).
+\bibitem{LOH} L. Leone, S. F. E. Oliviero and A. Hamma, Stabilizer R\'enyi entropy, Phys. Rev. Lett. 128, 050402
+(2022). arXiv:2106.12587.
+\bibitem{LB} L. Leone and L. Bittel, Stabilizer entropies are monotones for magic-state resource theory, Phys. Rev.
+A 110, L040403 (2024). arXiv:2404.11652.
+\bibitem{HP} T. Haug and L. Piroli, Stabilizer entropies and nonstabilizerness monotones, Quantum 7, 1092 (2023).
+arXiv:2303.10152.
+\bibitem{OLHL} S. F. E. Oliviero, L. Leone, A. Hamma and S. Lloyd, Measuring magic on a quantum processor, npj
+Quantum Inf. 8, 148 (2022).
+\bibitem{HK} T. Haug and M. S. Kim, Scalable measures of magic resource for quantum computers, PRX Quantum 4, 010301
+(2023).
+\bibitem{TTS} X. Turkeshi, E. Tirrito and P. Sierant, Magic spreading in random quantum circuits, Nat. Commun. 16,
+2575 (2025). arXiv:2407.03929.
+\bibitem{DKT} N. Dowling, P. Kos and X. Turkeshi, Magic resources of the Heisenberg picture, Phys. Rev. Lett. 135,
+050401 (2025). arXiv:2408.16047.
+\bibitem{Zhu} C. Zhu, Y.-A. Chen, Z. Shen, Z. Liu, Z. Yu and X. Wang, Amortized stabilizer R\'enyi entropy of quantum dynamics, arXiv:2409.06659 (2024).
+
+\bibitem{OVH} J. Odavi\'c, M. Viscardi and A. Hamma, Stabilizer entropy in non-integrable quantum evolutions,
+Phys. Rev. B 112, 104301 (2025). arXiv:2412.10228.
+\bibitem{DVCLP} W. D\"ur, G. Vidal, J. I. Cirac, N. Linden and S. Popescu, Entanglement capabilities of nonlocal
+Hamiltonians, Phys. Rev. Lett. 87, 137901 (2001).
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{K} D. Kim, Y. Kimura, H. Mackay, Y. Mitsuhashi, H. Nishikawa, C. Rubiliani, C. Shang, A. Ukai and T. Kuwahara,
+Spectral small-incremental-entangling: breaking quasi-polynomial complexity barriers in long-range interacting systems,
+Phys. Rev. X (2026), doi:10.1103/8fcr-5tf4. arXiv:2509.12014.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+{\renewcommand{\arraystretch}{1.25}\linespread{1.12}\selectfont
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+symbol & meaning & Section \\ \hline\endhead
+$n$ & number of qubits & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:n}} \\
+$H$ & the Hamiltonian, a sum of strings $P_a$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:H}} \\
+$h_a$ & coefficient of the string $P_a$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:h}} \\
+$\|h\|_1$ & total strength, sum of $|h_a|$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:one}} \\
+$\psi$ & a pure state & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:psi}} \\
+$\rho$ & a density matrix & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:rho}} \\
+$\widetilde M_\alpha$ & stabilizer entropy of a mixed state & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:rho}} \\
+$V_a$ & the part of a term outside the region & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:V}} \\
+$\delta$ & partial trace with $V$ inserted & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:delta}} \\
+$p_i$ & eigenvalues of $\rho$ & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:p}} \\
+$N_k$ & sum of even powers of the expectations & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:Nk}} \\
+$G_k$ & positive operator made from odd powers & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:Gk}} \\
+$w_Q$ & nonnegative weights of an inversion & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:w}} \\
+$\Pi_\pm$ & projections on the two eigenspaces of $R$ & \mbox{\cref{sec:region}}, p.~\mbox{\pageref{nt:Pi}} \\
+$\langle P\rangle$ & expectation of the string $P$ in $\psi$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:avg}} \\
+$\Xi_P$ & weight of the string $P$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:Xi}} \\
+$\alpha$ & order of the entropy & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:al}} \\
+$M_\alpha$ & stabilizer R\'enyi entropy of a state & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:M}} \\
+$\lambda$ & largest value of $y/\cosh y$ & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:lam}} \\
+$T$ & time needed to raise the entropy & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:T}} \\
+$\chi_P$ & sign telling whether $P$ commutes with $R$ & \mbox{\cref{sec:setup}}, p.~\mbox{\pageref{nt:chi}} \\
+$v_P$ & normalised expectation value & \mbox{\cref{sec:setup}}, p.~\mbox{\pageref{nt:v}} \\
+$A$ & antisymmetric matrix of the motion & \mbox{\cref{sec:setup}}, p.~\mbox{\pageref{nt:A}} \\
+$y$ & logarithm of the ratio of a pair & \mbox{\cref{sec:shannon}}, p.~\mbox{\pageref{nt:y}} \\
+$\mathsf S$ & exchange of two copies & \mbox{\cref{sec:shannon}}, p.~\mbox{\pageref{nt:swap}} \\
+$\gamma$ & polar angle of one qubit & \mbox{\cref{sec:shannon}}, p.~\mbox{\pageref{nt:vth}} \\
+$a$, $b$ & the two halves of the state & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:ab}} \\
+$r_Q$, $\theta_Q$ & size and angle of a moving pair & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:rq}} \\
+$g_\alpha$ & sum of powers of cosine and sine & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:g}} \\
+$F$, $\mathcal M$ & frozen and moving parts of the sum & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:F}} \\
+$\varphi$ & a common shift of the angles & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:phi}} \\
+$W$, $z$ & fourth power sums of the moving part & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:W}} \\
+$\beta$ & phase of the number $z$ & \mbox{\cref{sec:two}}, p.~\mbox{\pageref{nt:beta}} \\
+$c_\alpha$ & largest rate of one qubit per unit strength & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:c}} \\
+$x_\alpha$ & angle at which that rate is reached & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:xa}} \\
+$\tau$ & cotangent of the angle $x$ & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:tau}} \\
+$f$ & a convex function used for the inequality & \mbox{\cref{sec:orders}}, p.~\mbox{\pageref{nt:f}} \\
+$O$, $c_P$ & an operator and its coefficients & \mbox{\cref{sec:operators}}, p.~\mbox{\pageref{nt:O}} \\
+$S_\alpha$ & stabilizer entropy of an operator & \mbox{\cref{sec:operators}}, p.~\mbox{\pageref{nt:S}} \\
+$J_H$ & largest strength acting on one string & \mbox{\cref{sec:operators}}, p.~\mbox{\pageref{nt:J}} \\
+$\Lambda$ & rate function of a single pair & \mbox{\cref{sec:operators}}, p.~\mbox{\pageref{nt:Lam}} \\
+$\zeta$ & distance of the reciprocal order from one & \mbox{\cref{sec:operators}}, p.~\mbox{\pageref{nt:z}} \\
+$I$, $X$, $Y$, $Z$ & identity and the three Pauli matrices & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:str}} \\
+$\mathrm{Var}(P)$ & variance of a string in the state & \mbox{\cref{sec:intro}}, p.~\mbox{\pageref{nt:var}} \\
+$R$ & a fixed Pauli string & \mbox{\cref{sec:setup}}, p.~\mbox{\pageref{nt:R}} \\
+$x$ & angle of a rotating pair & \mbox{\cref{sec:shannon}}, p.~\mbox{\pageref{nt:x}} \\
+\end{longtable}}
+\end{document}

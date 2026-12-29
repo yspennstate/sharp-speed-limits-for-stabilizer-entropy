@@ -1,0 +1,4 @@
+alpha 2 c 1.154701 smallest signed sum 0.000e+00 largest rate/bound 0.999911
+alpha 3 c 0.948683 smallest signed sum 0.000e+00 largest rate/bound 0.997502
+alpha 5 c 0.645195 smallest signed sum -1.541e-33 largest rate/bound 0.999912
+alpha 7 c 0.503617 smallest signed sum -6.163e-33 largest rate/bound 0.986944

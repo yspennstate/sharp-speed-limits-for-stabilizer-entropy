@@ -1,0 +1,14 @@
+n = 1 {'A': np.float64(0.9997), 'B': np.float64(0.787), 'C': np.float64(0.9933)}
+n = 2 {'A': np.float64(0.9997), 'B': np.float64(0.787), 'C': np.float64(0.9933)}
+n = 3 {'A': np.float64(0.9997), 'B': np.float64(0.8136), 'C': np.float64(0.9933)}
+n = 4 {'A': np.float64(0.9997), 'B': np.float64(0.8136), 'C': np.float64(0.9933)}
+Lambda(1/2) = 0.7071067806949193 1/sqrt2 = 0.7071067811865475 lambda = 0.6627434193491816
+states, n = 1 ratio to bound (A): 1.000000000051487
+states, n = 3 ratio to bound (A): 0.9999999999950405
+one qubit, max dM_2/dt / h = 1.1547004416523343 2/sqrt3 = 1.1547005383792517
+alpha = 1.0 smallest signed escort sum found: 0.0
+alpha = 1.25 smallest signed escort sum found: 0.0
+alpha = 1.5 smallest signed escort sum found: 0.0
+alpha = 2.0 smallest signed escort sum found: 0.0
+alpha = 3.0 smallest signed escort sum found: 1e-06
+alpha = 5.0 smallest signed escort sum found: 2e-06

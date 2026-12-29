@@ -1,0 +1,8 @@
+alpha=  2 K=1.154700538 x0=1.142260 max signed excess=2.22e-16 max excess of |g'|=5.67e-01
+alpha=  3 K=0.948683298 x0=1.119880 max signed excess=0.00e+00 max excess of |g'|=6.80e-01
+alpha=  4 K=0.769800359 x0=1.142260 max signed excess=-2.22e-16 max excess of |g'|=6.64e-01
+alpha=  6 K=0.562121392 x0=1.214662 max signed excess=0.00e+00 max excess of |g'|=5.39e-01
+alpha=  8 K=0.459867296 x0=1.263486 max signed excess=1.52e-12 max excess of |g'|=4.43e-01
+alpha= 10 K=0.397958383 x0=1.296553 max signed excess=2.25e-12 max excess of |g'|=3.82e-01
+alpha= 16 K=0.299870592 x0=1.354717 max signed excess=0.00e+00 max excess of |g'|=2.87e-01
+alpha= 30 K=0.211222317 x0=1.413403 max signed excess=-5.55e-17 max excess of |g'|=2.02e-01
